@@ -2,280 +2,309 @@
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>LofiLoom Cyber Emerald Theme Variant 3</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<title>Chained API Topographer Canvas - Cyber-Purple Variant</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&amp;family=Rajdhani:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "emerald-neon": "#00FF9D", 
-                        "emerald-dark": "#064E3B",
-                        "obsidian": "#020405",
-                        "obsidian-light": "#0F172A",
-                        "forest-deep": "#022c22",
+                        "term-bg": "#020412",
+                        "term-grid": "#0d1b38",
+                        "term-cyan": "#00f3ff",
+                        "term-purple": "#bc13fe",
+                        "term-purple-dim": "#70089c",
+                        "term-border": "#00f3ff", 
+                        "term-surface": "#050a1f",
+                        "term-alert": "#ff0099",
+                        "term-success": "#00f3ff",
                     },
                     fontFamily: {
+                        "mono": ["Share Tech Mono", "monospace"],
                         "display": ["Orbitron", "sans-serif"],
-                        "body": ["Rajdhani", "sans-serif"]
                     },
-                    borderRadius: {"DEFAULT": "0.1rem", "lg": "0.25rem", "xl": "0.5rem", "2xl": "0.75rem", "full": "9999px"},
                     boxShadow: {
-                        "neon": "0 0 10px rgba(0, 255, 157, 0.5), 0 0 20px rgba(0, 255, 157, 0.3)",
-                        "neon-strong": "0 0 15px rgba(0, 255, 157, 0.7), 0 0 30px rgba(0, 255, 157, 0.4)",
+                        'neon-cyan': '0 0 5px #00f3ff, 0 0 10px #00f3ff',
+                        'neon-purple': '0 0 5px #bc13fe, 0 0 10px #bc13fe',
                     }
                 },
             },
         }
     </script>
 <style>
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 4px;
+        body {
+            font-family: 'Share Tech Mono', monospace;
+        }::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #020405;
+            background: #020412;
+            border-left: 1px solid #0d1b38;
         }
         ::-webkit-scrollbar-thumb {
-            background: #064E3B;
+            background: #00f3ff;
             border-radius: 2px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #00FF9D;
-            box-shadow: 0 0 8px #00FF9D;
-        }
-        .glass-panel {
-            background: rgba(2, 4, 5, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 255, 157, 0.3);
-            box-shadow: 0 0 15px rgba(0, 255, 157, 0.1);
-        }
-        .glass-panel-deep {
-            background: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(0, 255, 157, 0.4);
-            box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.8);
-        }
-        input[type=range] {
-            -webkit-appearance: none; 
-            background: transparent; 
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 16px;
-            width: 8px;
-            border-radius: 1px;
-            background: #00FF9D;
-            cursor: pointer;
-            margin-top: -6px; 
-            box-shadow: 0 0 10px #00FF9D, 0 0 20px #00FF9D;
-            border: 1px solid #fff;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
+            background: #bc13fe;
+        }.bg-terminal-grid {
+            background-image: 
+                linear-gradient(to right, #0d1b38 1px, transparent 1px),
+                linear-gradient(to bottom, #0d1b38 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-color: #020412;
+        }.scanline {
+            position: fixed;
+            left: 0;
+            top: 0;
             width: 100%;
-            height: 4px;
-            cursor: pointer;
-            background: rgba(6, 78, 59, 0.6);
-            border: 1px solid rgba(0, 255, 157, 0.2);
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(to bottom, rgba(188, 19, 254, 0), rgba(188, 19, 254, 0) 50%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.2));
+            background-size: 100% 3px;
+            z-index: 9999;
+            opacity: 0.1;
+        }.crt-text {
+            text-shadow: 0 0 4px rgba(0, 243, 255, 0.6);
         }
-        input[type=range]:focus {
-            outline: none; 
+        .text-glow-purple {
+            text-shadow: 0 0 4px rgba(188, 19, 254, 0.6);
         }
-        @keyframes pulse-neon {
-            0%, 100% { 
-                box-shadow: 0 0 10px rgba(0, 255, 157, 0.4), inset 0 0 5px rgba(0, 255, 157, 0.2);
-                stroke: #00FF9D;
-            }
-            50% { 
-                box-shadow: 0 0 25px rgba(0, 255, 157, 0.8), inset 0 0 10px rgba(0, 255, 157, 0.5);
-                stroke: #ccffeb;
-            }
+        .node-glow {
+            box-shadow: 0 0 5px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.6);
+            backdrop-filter: blur(2px);
         }
-        .glow-ring {
-            animation: pulse-neon 3s infinite ease-in-out;
-            filter: drop-shadow(0 0 8px rgba(0,255,157,0.6));
+        .node-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4), inset 0 0 15px rgba(0, 243, 255, 0.1);
+            border-color: #00f3ff;
+            z-index: 30;
+        }.cursor-blink::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+            color: #bc13fe;
         }
-        .text-neon {
-            text-shadow: 0 0 5px rgba(0, 255, 157, 0.5), 0 0 10px rgba(0, 255, 157, 0.3);
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
-        .bg-cyber-grid {
-            background-image: linear-gradient(rgba(0, 255, 157, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0, 255, 157, 0.05) 1px, transparent 1px);
-            background-size: 20px 20px;
+        .led-active {
+            box-shadow: 0 0 8px #00f3ff;
+            background-color: #00f3ff;
+        }
+        .led-error {
+            box-shadow: 0 0 8px #ff0099;
+            background-color: #ff0099;
+        }
+        .led-busy {
+            box-shadow: 0 0 8px #bc13fe;
+            background-color: #bc13fe;
+        }
+        .gradient-text {
+             background: linear-gradient(to right, #00f3ff, #bc13fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
     </style>
 </head>
-<body class="font-body bg-obsidian text-slate-100 h-screen w-screen overflow-hidden relative selection:bg-emerald-neon selection:text-obsidian">
-<div class="fixed inset-0 z-0">
-<div class="absolute inset-0 bg-gradient-to-t from-obsidian via-forest-deep/80 to-transparent mix-blend-multiply z-10 pointer-events-none"></div>
-<div class="absolute inset-0 bg-cyber-grid z-[5] pointer-events-none opacity-30"></div>
-<img alt="Rainy cyberpunk cityscape at night with neon lights reflecting" class="w-full h-full object-cover object-center opacity-60 filter contrast-125 brightness-75 hue-rotate-[160deg] saturate-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBosZAJlFTxMatHrTF2WIFoqQ6fFaBAMQjElr-YK7hFPiuNA2JXB97BB90XlV1PIIxuQmmGC0RAYVlqKHvHcw8ANMgfCCqCIBBG0yyCFWqtT32sqnp10oOUI0WqHdUV0YbUl4RGr9Qr3A6Ra2u6ngFPK52hdXG2d16pTX_qzaAyP-4mXvA4_uVNbXcvVTgcHTCimfjSugVtdcDiBuw_PL2gRlNh39ty321Zb_TfCOpv_eThVjQVlPQmASVyKv2VVQack-y0Ih_wfNI"/>
-</div>
-<nav class="fixed top-0 left-0 right-0 z-50 h-20 flex items-center justify-between px-8 bg-gradient-to-b from-obsidian to-transparent border-b border-emerald-neon/10 backdrop-blur-sm">
-<div class="flex items-center gap-3 group cursor-pointer">
-<div class="relative">
-<span class="material-symbols-outlined text-emerald-neon text-4xl drop-shadow-[0_0_10px_rgba(0,255,157,0.8)] group-hover:animate-pulse">equalizer</span>
-<div class="absolute inset-0 bg-emerald-neon blur-xl opacity-20"></div>
-</div>
-<div class="flex flex-col">
-<span class="text-white font-display font-bold text-xl tracking-widest uppercase text-neon leading-none">LofiLoom</span>
-<span class="text-emerald-neon/80 text-[0.6rem] tracking-[0.3em] font-bold uppercase mt-1">Cyber Emerald</span>
+<body class="bg-term-bg text-white font-mono overflow-hidden h-screen flex flex-col selection:bg-term-purple selection:text-white">
+<div class="scanline"></div>
+<header class="flex items-center justify-between whitespace-nowrap border-b border-white/10 px-6 py-3 bg-term-bg/90 backdrop-blur z-50 shrink-0 shadow-[0_1px_10px_rgba(0,243,255,0.1)]">
+<div class="flex items-center gap-4 text-term-cyan">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-widest font-display bg-clip-text text-transparent bg-gradient-to-r from-term-cyan to-term-purple drop-shadow-[0_0_5px_rgba(0,243,255,0.5)]">CYBER_TOPO_V3</span>
+<span class="animate-pulse bg-term-purple h-4 w-2 block shadow-[0_0_8px_#bc13fe]"></span>
 </div>
 </div>
-<div class="flex items-center gap-8">
-<div class="hidden md:flex items-center gap-3 text-emerald-100/80 text-sm font-semibold bg-obsidian/80 px-5 py-2 border border-emerald-neon/30 backdrop-blur-md shadow-[0_0_15px_rgba(0,255,157,0.15)] clip-path-polygon">
-<span class="material-symbols-outlined text-emerald-neon text-lg animate-pulse">timelapse</span>
-<span class="font-display tracking-wider">ZONE: 45m</span>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="flex gap-4">
+<button class="flex items-center justify-center h-8 px-4 border border-term-cyan/40 text-term-cyan hover:bg-term-cyan hover:text-black hover:shadow-neon-cyan transition-all uppercase text-xs tracking-wider">
+                [ SAVE_STATE ]
+            </button>
+<button class="flex items-center justify-center h-8 px-4 border border-white/20 text-gray-400 hover:text-term-purple hover:border-term-purple hover:shadow-neon-purple transition-all uppercase text-xs tracking-wider">
+                [ SYS_CONFIG ]
+            </button>
 </div>
-<div class="flex items-center gap-4 cursor-pointer group">
-<div class="size-10 relative">
-<div class="absolute inset-0 rounded-sm border border-emerald-neon/50 rotate-45 group-hover:rotate-90 transition-transform duration-500"></div>
-<div class="absolute inset-0 rounded-sm border border-emerald-neon/30 -rotate-12 group-hover:rotate-0 transition-transform duration-500"></div>
-<div class="size-full overflow-hidden border-2 border-emerald-neon relative z-10 bg-obsidian">
-<img alt="User profile avatar" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQExQBHfWJqTQgtxDg2jHHFqdQhpS992LP-o2S3u9Z-3gS-m05hQvpb28jY8FnEf3PeALZ7XOux9z27smmCzkIPSj72mt9EcSUO-g7_b3aQZJzii4r5mEfs5Tzk_D1tX8s0LguImvMASmKxY9_1UWEwNvSj9bSh4IzObX06QYh9XzyIQaMol6jiu0QypYdWk-vMsu0V4OhozVkD3qIOWgtF2BUoo9k_LUCpN16uZpqjZkNqbKj1n1nZolEm9nGzcxZejHnxWz2sB4"/>
+<div class="flex items-center gap-2 text-xs text-gray-400">
+<span>OP: <span class="text-term-purple font-bold">NEO_ADMIN</span></span>
+<div class="size-2 rounded-full led-active"></div>
 </div>
 </div>
-</div>
-</div>
-</nav>
-<div class="relative z-20 h-full w-full flex flex-col justify-between pt-20 pb-32 px-8">
-<div class="flex-1 flex w-full">
-<div class="hidden lg:block lg:w-7/12"></div>
-<div class="w-full lg:w-5/12 flex flex-col items-center justify-center lg:items-end lg:justify-start lg:pt-8">
-<div class="glass-panel p-10 w-full max-w-md flex flex-col items-center relative overflow-hidden group">
-<div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-emerald-neon"></div>
-<div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-emerald-neon"></div>
-<div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-emerald-neon"></div>
-<div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-emerald-neon"></div>
-<div class="relative size-72 flex items-center justify-center mb-10">
-<svg class="absolute inset-0 size-full -rotate-90 transform" viewBox="0 0 256 256">
+</header>
+<div class="flex flex-1 h-full overflow-hidden relative">
+<main class="flex-1 bg-terminal-grid relative overflow-hidden cursor-crosshair">
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
 <defs>
-<linearGradient id="emeraldGradient" x1="0%" x2="100%" y1="0%" y2="0%">
-<stop offset="0%" stop-color="#00FF9D"></stop>
-<stop offset="100%" stop-color="#059669"></stop>
+<linearGradient id="grad1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#00f3ff;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#bc13fe;stop-opacity:1"></stop>
 </linearGradient>
+<marker id="arrowhead-cyan" markerHeight="7" markerWidth="10" orient="auto" refX="9" refY="3.5">
+<polygon fill="#bc13fe" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+<filter id="glow">
+<feGaussianBlur result="coloredBlur" stdDeviation="2.5"></feGaussianBlur>
+<feMerge>
+<feMergeNode in="coloredBlur"></feMergeNode>
+<feMergeNode in="SourceGraphic"></feMergeNode>
+</feMerge>
+</filter>
 </defs>
-<circle cx="128" cy="128" fill="none" r="120" stroke="rgba(6, 78, 59, 0.5)" stroke-dasharray="4 4" stroke-width="6"></circle>
-<circle class="glow-ring" cx="128" cy="128" fill="none" r="120" stroke="url(#emeraldGradient)" stroke-dasharray="753" stroke-dashoffset="188" stroke-linecap="butt" stroke-width="4"></circle>
+<polyline fill="none" filter="url(#glow)" marker-end="url(#arrowhead-cyan)" points="400,240 490,240 490,280 580,280" stroke="url(#grad1)" stroke-width="2"></polyline>
+<polyline fill="none" filter="url(#glow)" marker-end="url(#arrowhead-cyan)" points="800,280 860,280 860,220 920,220" stroke="url(#grad1)" stroke-width="2"></polyline>
 </svg>
-<div class="flex flex-col items-center z-10 text-center">
-<span class="text-8xl font-display font-bold text-white tracking-tight tabular-nums drop-shadow-[0_0_15px_rgba(0,255,157,0.8)]" style="font-feature-settings: 'tnum' on, 'lnum' on;">25:00</span>
-<div class="flex items-center gap-2 mt-4">
-<span class="size-2 bg-emerald-neon rounded-full animate-ping"></span>
-<span class="text-emerald-neon text-sm uppercase tracking-[0.3em] font-bold font-display">Neural Sync</span>
+<div class="absolute top-40 left-32 w-72 bg-term-surface/90 node-glow z-10 flex flex-col group rounded-sm">
+<div class="absolute -top-1 -left-1 w-2 h-2 led-active"></div>
+<div class="absolute -top-1 -right-1 w-2 h-2 led-active"></div>
+<div class="absolute -bottom-1 -left-1 w-2 h-2 led-active"></div>
+<div class="absolute -bottom-1 -right-1 w-2 h-2 led-active"></div>
+<div class="flex items-center justify-between p-2 border-b border-term-cyan/30 bg-black/40">
+<div class="flex items-center gap-2">
+<span class="text-term-purple font-bold text-xs uppercase font-display tracking-wider">[GET]</span>
+<span class="text-xs text-white crt-text">/api/v1/users</span>
+</div>
+<span class="text-[10px] text-term-cyan/70">ID:0x1A</span>
+</div>
+<div class="p-3 font-mono text-xs">
+<div class="text-[10px] text-gray-400 mb-2 border-b border-white/10 pb-1 uppercase tracking-wider">Payload_Struct</div>
+<div class="space-y-1">
+<div class="flex justify-between hover:bg-term-cyan/10 px-1 cursor-pointer transition-colors">
+<span class="text-term-cyan/80">int</span>
+<span class="text-white">id</span>
+</div>
+<div class="flex justify-between hover:bg-term-cyan/10 px-1 cursor-pointer transition-colors">
+<span class="text-term-cyan/80">str</span>
+<span class="text-white">name</span>
+</div>
+<div class="flex justify-between bg-term-purple/20 text-white px-1 cursor-pointer border-l-2 border-term-purple">
+<span class="font-bold text-term-purple">str</span>
+<span class="font-bold">email</span>
+<span class="material-symbols-outlined text-[10px] self-center text-term-purple">arrow_forward</span>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-white/10 flex justify-between text-[10px]">
+<span class="text-term-cyan font-semibold">STATUS: 200 OK</span>
+<span class="text-gray-500">124ms</span>
 </div>
 </div>
 </div>
-<div class="flex items-center gap-8 w-full justify-center mb-8">
-<button class="text-emerald-neon/50 hover:text-emerald-neon transition-colors p-3 hover:bg-emerald-neon/10 border border-transparent hover:border-emerald-neon/30">
-<span class="material-symbols-outlined text-3xl">replay</span>
-</button>
-<button class="h-16 w-16 bg-emerald-neon text-obsidian flex items-center justify-center shadow-[0_0_30px_rgba(0,255,157,0.4)] hover:shadow-[0_0_50px_rgba(0,255,157,0.6)] hover:scale-105 active:scale-95 transition-all clip-path-hexagon border-2 border-white">
-<span class="material-symbols-outlined text-4xl filled" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-</button>
-<button class="text-emerald-neon/50 hover:text-emerald-neon transition-colors p-3 hover:bg-emerald-neon/10 border border-transparent hover:border-emerald-neon/30">
-<span class="material-symbols-outlined text-3xl">stop</span>
-</button>
+<div class="absolute top-60 left-[580px] w-56 bg-term-surface/90 node-glow z-20 flex flex-col rounded-sm">
+<div class="absolute -top-1 -left-1 w-2 h-2 led-active"></div>
+<div class="absolute -top-1 -right-1 w-2 h-2 led-active"></div>
+<div class="flex items-center justify-between p-2 border-b border-term-cyan/30 bg-black/40">
+<span class="text-xs font-bold text-term-cyan uppercase font-display tracking-widest">&lt;REGEX_PARSER&gt;</span>
 </div>
-<div class="flex bg-obsidian/60 border border-emerald-neon/20 p-1 w-full relative">
-<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNCIgaGVpZ2h0PSI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0wIDBoNHYxSDB6IiBmaWxsPSIjMDA0ZDM2IiBmaWxsLW9wYWNpdHk9IjAuNSIvPjwvc3ZnPg==')] opacity-30"></div>
-<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-obsidian bg-emerald-neon shadow-[0_0_10px_rgba(0,255,157,0.4)] font-display z-10">Deep Work</button>
-<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-emerald-neon/60 hover:text-emerald-neon hover:bg-white/5 transition-colors font-display z-10">Recharge</button>
-<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-emerald-neon/60 hover:text-emerald-neon hover:bg-white/5 transition-colors font-display z-10">Reset</button>
+<div class="p-3 font-mono text-xs">
+<div class="mb-2">
+<label class="text-[9px] text-gray-400 uppercase block mb-1">PATTERN_MATCH</label>
+<div class="bg-black/80 border border-term-purple/40 p-1.5 text-term-purple break-all shadow-[inset_0_0_5px_rgba(188,19,254,0.2)]">
+                        ^[a-zA-Z0-9]+@
+                    </div>
 </div>
-</div>
+<div class="flex items-center justify-between border-t border-white/10 pt-2 mt-2">
+<span class="text-gray-400">OUT</span>
+<span class="text-white font-bold drop-shadow-[0_0_3px_white]">valid_email</span>
 </div>
 </div>
 </div>
-<div class="fixed bottom-0 left-0 right-0 z-40 glass-panel-deep px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-6 h-auto md:h-32 shadow-[0_-10px_40px_rgba(0,0,0,0.8)] border-t border-emerald-neon/30">
-<div class="hidden md:flex items-center gap-5 w-72 shrink-0 border-r border-emerald-neon/10 pr-6 h-full">
-<div class="relative size-16 overflow-hidden border border-emerald-neon/50 shadow-[0_0_15px_rgba(0,255,157,0.2)] group cursor-pointer">
-<div class="absolute inset-0 bg-emerald-neon/20 z-10 mix-blend-overlay"></div>
-<img alt="Album art" class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9gvKgX5ZCwKa8RJBtFhlK4uG6GSCPyTKZy9LWI01zOZpSAz-ShnRB34fDaXCy7NPOz9ZTFR59o-Xb_OPmXcCgtFFWJnzBEUhHB9gH9pMLdwIW0vrS6ZWiF8LvYqUuNspbWEA1as9TSNevPgf7ksWxpmhISsBiox0EkYzlbPAsbf0BTep91I8quRuuTfeGZorrCdwzBvBOR5mqQMByXaj_Zjh_SXPKR6azHG5dckqYPE4ZmBgoS4wJE5JmTs_6fSYqS8s05eBJ3FA"/>
-<div class="absolute top-0 right-0 bg-emerald-neon text-obsidian text-[10px] font-bold px-1 z-20">LIVE</div>
-<div class="absolute inset-0 flex items-center justify-center bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity z-20 backdrop-blur-sm">
-<span class="material-symbols-outlined text-emerald-neon text-2xl">graphic_eq</span>
+<div class="absolute top-44 left-[920px] w-72 bg-term-surface/90 node-glow z-10 flex flex-col rounded-sm">
+<div class="absolute -top-1 -left-1 w-2 h-2 led-busy"></div>
+<div class="flex items-center justify-between p-2 border-b border-term-cyan/30 bg-black/40">
+<div class="flex items-center gap-2">
+<span class="text-term-alert font-bold text-xs uppercase font-display tracking-wider">[POST]</span>
+<span class="text-xs text-white crt-text">/api/v1/analytics</span>
+</div>
+<span class="text-[10px] text-term-cyan/70">ID:0x2B</span>
+</div>
+<div class="p-3 font-mono text-xs space-y-2">
+<div class="text-[10px] text-gray-400 border-b border-white/10 pb-1 uppercase tracking-wider">Body_Params</div>
+<div class="grid grid-cols-[80px_1fr] gap-2 items-center">
+<label class="text-term-cyan/80 text-[10px]">type</label>
+<input class="bg-black/50 border border-white/20 text-white text-xs px-2 py-1 w-full focus:border-term-purple focus:ring-0 focus:shadow-[0_0_5px_#bc13fe] outline-none transition-all" disabled="" type="text" value="user_signup"/>
+</div>
+<div class="grid grid-cols-[80px_1fr] gap-2 items-center">
+<label class="text-term-cyan/80 text-[10px]">uid</label>
+<div class="bg-term-cyan/10 border border-term-cyan/50 text-term-cyan text-xs px-2 py-1 w-full flex justify-between items-center shadow-[inset_0_0_5px_rgba(0,243,255,0.2)]">
+<span>$mapped_val</span>
+<span class="text-[10px] animate-pulse">&lt;&lt;</span>
 </div>
 </div>
-<div class="flex flex-col justify-center h-full">
-<h3 class="text-white font-display text-sm font-bold tracking-wide uppercase truncate w-40 text-neon">Neon Rain</h3>
-<p class="text-xs text-emerald-neon/70 mt-1 font-mono uppercase tracking-widest">Cyber_City_Ambience</p>
-<div class="flex gap-1 mt-2">
-<span class="w-1 h-2 bg-emerald-neon/40 animate-pulse"></span>
-<span class="w-1 h-3 bg-emerald-neon/60 animate-pulse delay-75"></span>
-<span class="w-1 h-4 bg-emerald-neon/80 animate-pulse delay-150"></span>
-<span class="w-1 h-2 bg-emerald-neon/40 animate-pulse delay-300"></span>
+<div class="mt-2 pt-2 border-t border-white/10 flex justify-between text-[10px]">
+<span class="text-term-purple animate-pulse font-bold tracking-widest">AWAITING_SIGNAL...</span>
 </div>
 </div>
 </div>
-<div class="flex-1 w-full flex items-center justify-center gap-2 md:gap-6 overflow-x-auto pb-2 md:pb-0 px-4 scrollbar-hide">
-<div class="flex flex-col items-center gap-3 min-w-[90px] group p-2 rounded hover:bg-white/5 transition-colors border border-transparent hover:border-emerald-neon/20">
-<div class="flex items-center gap-2 mb-1 group-hover:text-emerald-neon transition-colors text-slate-400">
-<span class="material-symbols-outlined text-xl drop-shadow-md">water_drop</span>
-<span class="text-[10px] uppercase tracking-widest font-bold font-display">Rain</span>
+<div class="absolute bottom-6 right-6 w-56 h-36 bg-term-bg border border-term-cyan/40 z-50 shadow-[0_0_15px_rgba(0,243,255,0.15)]">
+<div class="w-full h-full relative opacity-80 bg-terminal-grid bg-[length:8px_8px]">
+<div class="absolute top-10 left-8 w-8 h-6 bg-term-cyan border border-white/30"></div>
+<div class="absolute top-14 left-24 w-6 h-4 bg-term-purple border border-white/30"></div>
+<div class="absolute top-12 left-40 w-8 h-6 bg-term-alert border border-white/30"></div>
+<div class="absolute top-8 left-4 w-48 h-20 border border-term-cyan shadow-[0_0_5px_rgba(0,243,255,0.4)] bg-term-cyan/5"></div>
 </div>
-<input class="w-32 h-1 rounded-none appearance-none cursor-pointer" max="100" min="0" type="range" value="85"/>
+<div class="absolute -top-6 right-0 text-[10px] text-term-cyan font-display tracking-widest">MINI_NAV_SYS</div>
 </div>
-<div class="flex flex-col items-center gap-3 min-w-[90px] group p-2 rounded hover:bg-white/5 transition-colors border border-transparent hover:border-emerald-neon/20">
-<div class="flex items-center gap-2 mb-1 group-hover:text-pink-400 transition-colors text-slate-400">
-<span class="material-symbols-outlined text-xl drop-shadow-md">blur_on</span>
-<span class="text-[10px] uppercase tracking-widest font-bold font-display">Neon</span>
-</div>
-<style>
-                .slider-pink::-webkit-slider-thumb { background: #F472B6; box-shadow: 0 0 10px #F472B6; border-color: #fff;}
-                .slider-pink::-webkit-slider-runnable-track { border-color: rgba(244, 114, 182, 0.3); }
-            </style>
-<input class="w-32 h-1 rounded-none appearance-none cursor-pointer slider-pink" max="100" min="0" type="range" value="60"/>
-</div>
-<div class="flex flex-col items-center gap-3 min-w-[90px] group p-2 rounded hover:bg-white/5 transition-colors border border-transparent hover:border-emerald-neon/20">
-<div class="flex items-center gap-2 mb-1 group-hover:text-cyan-400 transition-colors text-slate-400">
-<span class="material-symbols-outlined text-xl drop-shadow-md">keyboard</span>
-<span class="text-[10px] uppercase tracking-widest font-bold font-display">Tech</span>
-</div>
-<style>
-                .slider-cyan::-webkit-slider-thumb { background: #22d3ee; box-shadow: 0 0 10px #22d3ee; border-color: #fff;}
-                .slider-cyan::-webkit-slider-runnable-track { border-color: rgba(34, 211, 238, 0.3); }
-            </style>
-<input class="w-32 h-1 rounded-none appearance-none cursor-pointer slider-cyan" max="100" min="0" type="range" value="40"/>
-</div>
-<div class="flex flex-col items-center gap-3 min-w-[90px] group p-2 rounded hover:bg-white/5 transition-colors border border-transparent hover:border-emerald-neon/20">
-<div class="flex items-center gap-2 mb-1 group-hover:text-purple-400 transition-colors text-slate-400">
-<span class="material-symbols-outlined text-xl drop-shadow-md">router</span>
-<span class="text-[10px] uppercase tracking-widest font-bold font-display">Hum</span>
-</div>
-<style>
-                .slider-purple::-webkit-slider-thumb { background: #a78bfa; box-shadow: 0 0 10px #a78bfa; border-color: #fff;}
-                .slider-purple::-webkit-slider-runnable-track { border-color: rgba(167, 139, 250, 0.3); }
-            </style>
-<input class="w-32 h-1 rounded-none appearance-none cursor-pointer slider-purple" max="100" min="0" type="range" value="25"/>
-</div>
-<div class="flex flex-col items-center gap-3 min-w-[90px] group p-2 rounded hover:bg-white/5 transition-colors border border-transparent hover:border-emerald-neon/20">
-<div class="flex items-center gap-2 mb-1 group-hover:text-emerald-neon transition-colors text-slate-400">
-<span class="material-symbols-outlined text-xl drop-shadow-md">waves</span>
-<span class="text-[10px] uppercase tracking-widest font-bold font-display">Synth</span>
-</div>
-<input class="w-32 h-1 rounded-none appearance-none cursor-pointer" max="100" min="0" type="range" value="55"/>
+</main>
+<aside class="w-80 bg-term-bg/95 border-l border-white/10 flex flex-col z-40 shrink-0 backdrop-blur-sm shadow-[-5px_0_15px_rgba(0,0,0,0.5)]">
+<div class="p-4 border-b border-white/10 bg-black/20">
+<div class="relative group">
+<span class="absolute left-3 top-2.5 text-term-purple font-bold">&gt;</span>
+<input class="w-full bg-black/50 border border-white/20 text-white text-sm pl-8 py-2 focus:ring-0 focus:border-term-purple focus:shadow-[0_0_10px_rgba(188,19,254,0.3)] font-mono uppercase placeholder-gray-600 transition-all" placeholder="SEARCH_MODULES..." type="text"/>
 </div>
 </div>
-<div class="flex items-center gap-4 w-72 justify-end shrink-0 border-l border-emerald-neon/10 pl-6 h-full">
-<button class="text-emerald-neon/60 hover:text-emerald-neon transition-colors hover:rotate-90 duration-300">
-<span class="material-symbols-outlined">settings_suggest</span>
-</button>
-<div class="flex items-center gap-3 group bg-black/40 px-3 py-1 border border-emerald-neon/20 skew-x-[-10deg]">
-<span class="material-symbols-outlined text-emerald-neon group-hover:text-white text-xl skew-x-[10deg]">volume_up</span>
-<input class="w-24 h-1 rounded-none appearance-none cursor-pointer skew-x-[10deg]" max="100" min="0" type="range" value="80"/>
+<div class="flex-1 overflow-y-auto p-4 font-mono text-xs">
+<div class="text-term-cyan uppercase text-[10px] font-bold tracking-widest mb-3 mt-2 px-2 border-b border-term-cyan/30 w-24">:: NET_IO</div>
+<div class="group flex items-center justify-between p-2.5 rounded hover:bg-term-cyan/20 hover:text-white cursor-pointer mb-2 transition-all hover:translate-x-1 hover:shadow-[inset_2px_0_0_#00f3ff]">
+<span class="font-bold tracking-wide text-gray-300 group-hover:text-white">[HTTP_REQ]</span>
+<span class="text-[10px] text-term-cyan opacity-60 group-hover:opacity-100">v1.0</span>
 </div>
-<button class="text-emerald-neon/60 hover:text-white transition-colors ml-2 hover:scale-110">
-<span class="material-symbols-outlined">fullscreen</span>
-</button>
+<div class="group flex items-center justify-between p-2.5 rounded hover:bg-term-cyan/20 hover:text-white cursor-pointer mb-2 transition-all hover:translate-x-1 hover:shadow-[inset_2px_0_0_#00f3ff]">
+<span class="font-bold tracking-wide text-gray-300 group-hover:text-white">[WEBHOOK]</span>
+<span class="text-[10px] text-term-cyan opacity-60 group-hover:opacity-100">v2.1</span>
+</div>
+<div class="text-term-purple uppercase text-[10px] font-bold tracking-widest mb-3 mt-6 px-2 border-b border-term-purple/30 w-24">:: DATA_OPS</div>
+<div class="group flex items-center justify-between p-2.5 rounded hover:bg-term-purple/20 hover:text-white cursor-pointer mb-2 transition-all hover:translate-x-1 hover:shadow-[inset_2px_0_0_#bc13fe]">
+<span class="font-bold tracking-wide text-gray-300 group-hover:text-white">[GRAPH_QL]</span>
+<span class="text-[10px] text-term-purple opacity-60 group-hover:opacity-100">beta</span>
+</div>
+<div class="group flex items-center justify-between p-2.5 rounded hover:bg-term-purple/20 hover:text-white cursor-pointer mb-2 transition-all hover:translate-x-1 hover:shadow-[inset_2px_0_0_#bc13fe]">
+<span class="font-bold tracking-wide text-gray-300 group-hover:text-white">[JSON_PRS]</span>
+<span class="text-[10px] text-term-purple opacity-60 group-hover:opacity-100">std</span>
+</div>
+<div class="text-term-alert uppercase text-[10px] font-bold tracking-widest mb-3 mt-6 px-2 border-b border-term-alert/30 w-24">:: LOGIC</div>
+<div class="group flex items-center justify-between p-2.5 rounded hover:bg-term-alert/20 hover:text-white cursor-pointer mb-2 transition-all hover:translate-x-1 hover:shadow-[inset_2px_0_0_#ff0099]">
+<span class="font-bold tracking-wide text-gray-300 group-hover:text-white">[BRANCH_IF]</span>
+<span class="text-[10px] text-term-alert opacity-60 group-hover:opacity-100">core</span>
+</div>
+<div class="group flex items-center justify-between p-2.5 rounded hover:bg-term-alert/20 hover:text-white cursor-pointer mb-2 transition-all hover:translate-x-1 hover:shadow-[inset_2px_0_0_#ff0099]">
+<span class="font-bold tracking-wide text-gray-300 group-hover:text-white">[TRIGGER]</span>
+<span class="text-[10px] text-term-alert opacity-60 group-hover:opacity-100">core</span>
+</div>
+<div class="mt-8 border border-white/10 p-4 bg-black/40 rounded text-[10px] text-gray-400 font-mono">
+<div class="flex justify-between mb-1">
+<span>MEM:</span>
+<span class="text-term-cyan">64MB OK</span>
+</div>
+<div class="w-full bg-gray-800 h-1 mb-3 rounded-full overflow-hidden">
+<div class="bg-term-cyan h-full w-[40%] shadow-[0_0_5px_#00f3ff]"></div>
+</div>
+<div class="flex justify-between mb-1">
+<span>CPU:</span>
+<span class="text-term-purple">12% IDLE</span>
+</div>
+<div class="w-full bg-gray-800 h-1 mb-3 rounded-full overflow-hidden">
+<div class="bg-term-purple h-full w-[12%] shadow-[0_0_5px_#bc13fe]"></div>
+</div>
+<div class="flex items-center gap-2">
+<span>NET:</span>
+<span class="text-term-success animate-pulse">CONNECTED</span>
+</div>
+<p class="mt-4 text-term-purple text-lg cursor-blink">_</p>
 </div>
 </div>
-
+</aside>
+</div>
 </body></html>

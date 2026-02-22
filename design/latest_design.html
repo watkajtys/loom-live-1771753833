@@ -2,208 +2,257 @@
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>LofiLoom Warm Solar Theme Variant 1</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<title>Chained API Topographer Canvas - Terminal Variant</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#FFB74D","primary-dark": "#F57C00","background-dark": "#1F150A","solar-deep": "#2D1B0E",},
-                    fontFamily: {
-                        "display": ["Nunito", "sans-serif"]
+                        "term-bg": "#050505",
+                        "term-grid": "#0f2815",
+                        "term-green": "#00ff41",
+                        "term-green-dim": "#008F11",
+                        "term-border": "#1a4023",
+                        "term-surface": "#0a0f0a",
+                        "term-alert": "#ff3333",
                     },
-                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+                    fontFamily: {
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
                 },
             },
         }
     </script>
 <style>
-        ::-webkit-scrollbar {
+        body {
+            font-family: 'JetBrains Mono', monospace;
+        }::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: transparent;
+            background: #050505;
+            border-left: 1px solid #1a4023;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(255, 183, 77, 0.2);
-            border-radius: 3px;
+            background: #1a4023;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 183, 77, 0.4);
-        }
-        .glass-panel {
-            background: rgba(45, 27, 14, 0.4);backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 215, 0, 0.1);box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        }
-        .glass-panel-deep {
-            background: rgba(45, 27, 14, 0.75);backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            border-top: 1px solid rgba(255, 215, 0, 0.15);}
-        input[type=range] {
-            -webkit-appearance: none; 
-            background: transparent; 
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 14px;
-            width: 14px;
-            border-radius: 50%;
-            background: #FFB74D;
-            cursor: pointer;
-            margin-top: -5px; 
-            box-shadow: 0 0 10px rgba(255, 183, 77, 0.8);
-        }
-        input[type=range]::-webkit-slider-runnable-track {
+            background: #008F11;
+        }.bg-terminal-grid {
+            background-image: 
+                linear-gradient(to right, #0f2815 1px, transparent 1px),
+                linear-gradient(to bottom, #0f2815 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-color: #050505;
+        }.scanline {
+            position: fixed;
+            left: 0;
+            top: 0;
             width: 100%;
-            height: 4px;
-            cursor: pointer;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            z-index: 9999;
+            opacity: 0.15;
+        }.crt-text {
+            text-shadow: 0 0 2px rgba(0, 255, 65, 0.5);
         }
-        input[type=range]:focus {
-            outline: none; 
+        .node-glow {
+            box-shadow: 0 0 0 1px #1a4023;
         }
-        @keyframes pulse-warm {
-            0%, 100% { box-shadow: 0 0 15px rgba(255, 183, 77, 0.2); }
-            50% { box-shadow: 0 0 25px rgba(255, 160, 0, 0.5); }
+        .node-glow:hover {
+            box-shadow: 0 0 0 1px #00ff41, 0 0 15px rgba(0, 255, 65, 0.1);
+        }.cursor-blink::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
         }
-        .glow-ring {
-            animation: pulse-warm 4s infinite ease-in-out;
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
-        .text-glow {
-             text-shadow: 0 0 10px rgba(255, 183, 77, 0.5);
+        .led-active {
+            box-shadow: 0 0 5px #00ff41;
+        }
+        .led-busy {
+            box-shadow: 0 0 5px #ffcc00;
         }
     </style>
 </head>
-<body class="font-display bg-background-dark text-orange-50 h-screen w-screen overflow-hidden relative">
-<div class="fixed inset-0 z-0">
-<div class="absolute inset-0 bg-solar-deep/30 backdrop-blur-sm z-10 pointer-events-none mix-blend-multiply"></div>
-<div class="absolute inset-0 bg-gradient-to-tr from-orange-900/40 via-transparent to-amber-500/20 z-10 pointer-events-none"></div>
-<img alt="Sunny afternoon interior with warm lighting" class="w-full h-full object-cover object-center opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5PP_caerHclccMgPpCG9L0OJ6FJeq-dgqgiTJa5HRcA0uNfoui-KmhqCveye6rIkbgnn8Qc2HfEQ4kfa2K7sPI2d29uAF1zld8I_-vKueuV1YSZM_WyPwkgulOUQ6z18va11nZgIj0IdHrGGMgMbL6fZB8pqK4MfL_C6eX2pGpmYd1jOWxHuFDVSyC6LeW3h_HcNZ-2OyUuBql_BK4hBzBKdnesjS4cczB4nDxxhm23B9Sjo4rOGuUox7-sNpOiDilrJWUOvXKlc"/>
-</div>
-<nav class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-8 bg-gradient-to-b from-black/50 to-transparent">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary text-3xl drop-shadow-[0_0_8px_rgba(255,183,77,0.8)]">wb_sunny</span>
-<span class="text-amber-50 font-bold text-lg tracking-wide uppercase drop-shadow-md">LofiLoom</span>
-</div>
-<div class="flex items-center gap-6">
-<div class="hidden md:flex items-center gap-2 text-amber-100/80 text-xs font-medium bg-amber-950/30 px-4 py-2 rounded-full border border-amber-500/20 backdrop-blur-md">
-<span class="material-symbols-outlined text-primary text-base">timer</span>
-<span>Session: 45m</span>
-</div>
-<div class="flex items-center gap-3 cursor-pointer group">
-<div class="size-8 rounded-full border border-amber-200/30 overflow-hidden shadow-[0_0_10px_rgba(255,160,0,0.3)]">
-<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQExQBHfWJqTQgtxDg2jHHFqdQhpS992LP-o2S3u9Z-3gS-m05hQvpb28jY8FnEf3PeALZ7XOux9z27smmCzkIPSj72mt9EcSUO-g7_b3aQZJzii4r5mEfs5Tzk_D1tX8s0LguImvMASmKxY9_1UWEwNvSj9bSh4IzObX06QYh9XzyIQaMol6jiu0QypYdWk-vMsu0V4OhozVkD3qIOWgtF2BUoo9k_LUCpN16uZpqjZkNqbKj1n1nZolEm9nGzcxZejHnxWz2sB4"/>
+<body class="bg-term-bg text-term-green font-mono overflow-hidden h-screen flex flex-col selection:bg-term-green selection:text-black">
+<div class="scanline"></div>
+<header class="flex items-center justify-between whitespace-nowrap border-b border-term-border px-6 py-3 bg-term-bg z-50 shrink-0">
+<div class="flex items-center gap-4 text-term-green">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-widest crt-text">&gt;&gt;&gt; CHAINED_API_TOPO</span>
+<span class="animate-pulse bg-term-green h-4 w-2 block"></span>
 </div>
 </div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="flex gap-4">
+<button class="flex items-center justify-center h-8 px-4 border border-term-green text-term-green hover:bg-term-green hover:text-black transition-colors uppercase text-xs tracking-wider">
+                [ WRITE_DISK ]
+            </button>
+<button class="flex items-center justify-center h-8 px-4 border border-term-border text-term-green-dim hover:text-term-green hover:border-term-green transition-colors uppercase text-xs tracking-wider">
+                [ CONFIG ]
+            </button>
 </div>
-</nav>
-<div class="relative z-20 h-full w-full flex flex-col justify-between pt-16 pb-32 px-8">
-<div class="flex-1 flex w-full">
-<div class="hidden lg:block lg:w-2/3"></div>
-<div class="w-full lg:w-1/3 flex flex-col items-center justify-center lg:items-end lg:justify-start lg:pt-12">
-<div class="glass-panel rounded-2xl p-8 w-full max-w-md flex flex-col items-center relative overflow-hidden transition-all hover:border-amber-400/30">
-<div class="relative size-64 flex items-center justify-center mb-8">
-<div class="absolute inset-0 rounded-full border border-amber-500/10"></div>
-<svg class="absolute inset-0 size-full -rotate-90 transform glow-ring rounded-full" viewBox="0 0 256 256">
-<circle cx="128" cy="128" fill="none" r="116" stroke="#422006" stroke-width="2"></circle>
-<circle class="drop-shadow-[0_0_12px_rgba(255,160,0,0.6)]" cx="128" cy="128" fill="none" r="116" stroke="#FFB74D" stroke-dasharray="728" stroke-dashoffset="182" stroke-linecap="round" stroke-width="3"></circle>
+<div class="flex items-center gap-2 text-xs text-term-green-dim">
+<span>USER: admin</span>
+<div class="size-2 bg-term-green rounded-full led-active"></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 h-full overflow-hidden relative">
+<main class="flex-1 bg-terminal-grid relative overflow-hidden cursor-crosshair">
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+<defs>
+<marker id="arrowhead" markerHeight="7" markerWidth="10" orient="auto" refX="9" refY="3.5">
+<polygon fill="#00ff41" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+<polyline fill="none" marker-end="url(#arrowhead)" points="400,240 490,240 490,280 580,280" stroke="#008F11" stroke-width="1.5"></polyline>
+<polyline fill="none" marker-end="url(#arrowhead)" points="800,280 860,280 860,220 920,220" stroke="#008F11" stroke-width="1.5"></polyline>
 </svg>
-<div class="flex flex-col items-center z-10">
-<span class="text-7xl font-light text-amber-50 tracking-tighter tabular-nums text-glow" style="font-feature-settings: 'tnum' on, 'lnum' on;">25:00</span>
-<span class="text-primary text-xs uppercase tracking-[0.2em] mt-2 font-bold text-amber-200/80">Focus Mode</span>
+<div class="absolute top-40 left-32 w-72 bg-term-surface border border-term-green/50 node-glow z-10 flex flex-col group">
+<div class="absolute -top-1 -left-1 w-2 h-2 bg-term-green led-active"></div>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-term-green led-active"></div>
+<div class="absolute -bottom-1 -left-1 w-2 h-2 bg-term-green led-active"></div>
+<div class="absolute -bottom-1 -right-1 w-2 h-2 bg-term-green led-active"></div>
+<div class="flex items-center justify-between p-2 border-b border-term-border bg-term-bg">
+<div class="flex items-center gap-2">
+<span class="text-term-green font-bold text-xs uppercase">[GET]</span>
+<span class="text-xs text-term-green crt-text">/api/v1/users</span>
+</div>
+<span class="text-[10px] text-term-green-dim">ID:0x1A</span>
+</div>
+<div class="p-2 font-mono text-xs">
+<div class="text-[10px] text-term-green-dim mb-2 border-b border-term-border pb-1">Payload_Struct</div>
+<div class="space-y-1">
+<div class="flex justify-between hover:bg-term-green/10 px-1 cursor-pointer">
+<span class="text-term-green-dim">int</span>
+<span class="text-white">id</span>
+</div>
+<div class="flex justify-between hover:bg-term-green/10 px-1 cursor-pointer">
+<span class="text-term-green-dim">str</span>
+<span class="text-white">name</span>
+</div>
+<div class="flex justify-between bg-term-green text-black px-1 cursor-pointer">
+<span class="font-bold">str</span>
+<span class="font-bold">email</span>
+<span class="material-symbols-outlined text-[10px] self-center">arrow_forward</span>
 </div>
 </div>
-<div class="flex items-center gap-6 w-full justify-center">
-<button class="text-amber-200/60 hover:text-amber-50 transition-colors p-2 rounded-full hover:bg-amber-500/10">
-<span class="material-symbols-outlined text-2xl">replay</span>
-</button>
-<button class="h-14 w-14 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shadow-[0_0_25px_rgba(255,183,77,0.4)] hover:scale-105 active:scale-95 transition-transform hover:bg-white">
-<span class="material-symbols-outlined text-3xl filled" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-</button>
-<button class="text-amber-200/60 hover:text-amber-50 transition-colors p-2 rounded-full hover:bg-amber-500/10">
-<span class="material-symbols-outlined text-2xl">stop</span>
-</button>
-</div>
-<div class="flex bg-black/20 rounded-lg p-1 mt-8 w-full">
-<button class="flex-1 py-2 text-xs font-bold text-amber-950 bg-amber-100/90 rounded shadow-sm">Focus</button>
-<button class="flex-1 py-2 text-xs font-semibold text-amber-200/60 hover:text-amber-100 transition-colors">Short</button>
-<button class="flex-1 py-2 text-xs font-semibold text-amber-200/60 hover:text-amber-100 transition-colors">Long</button>
+<div class="mt-3 pt-2 border-t border-term-border flex justify-between text-[10px]">
+<span class="text-term-green">STATUS: 200 OK</span>
+<span class="text-term-green-dim">124ms</span>
 </div>
 </div>
 </div>
+<div class="absolute top-60 left-[580px] w-56 bg-term-surface border border-term-green node-glow z-20 flex flex-col">
+<div class="absolute -top-1 -left-1 w-2 h-2 bg-term-green led-active"></div>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-term-green led-active"></div>
+<div class="flex items-center justify-between p-2 border-b border-term-border bg-term-bg">
+<span class="text-xs font-bold text-term-green uppercase">&lt;REGEX_PARSER&gt;</span>
+</div>
+<div class="p-2 font-mono text-xs">
+<div class="mb-2">
+<label class="text-[9px] text-term-green-dim uppercase block mb-1">PATTERN_MATCH</label>
+<div class="bg-black border border-term-border p-1 text-term-green break-all">
+                        ^[a-zA-Z0-9]+@
+                    </div>
+</div>
+<div class="flex items-center justify-between border-t border-term-border pt-2 mt-2">
+<span class="text-term-green-dim">OUT</span>
+<span class="text-term-green">valid_email</span>
 </div>
 </div>
-<div class="fixed bottom-0 left-0 right-0 z-40 glass-panel-deep px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-8 h-auto md:h-28 shadow-2xl">
-<div class="hidden md:flex items-center gap-4 w-64 shrink-0">
-<div class="relative size-14 rounded-lg overflow-hidden bg-amber-900/20 shadow-inner group cursor-pointer border border-amber-500/20">
-<img alt="Album art" class="object-cover w-full h-full opacity-90 group-hover:opacity-100 transition-opacity sepia-[.3]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9gvKgX5ZCwKa8RJBtFhlK4uG6GSCPyTKZy9LWI01zOZpSAz-ShnRB34fDaXCy7NPOz9ZTFR59o-Xb_OPmXcCgtFFWJnzBEUhHB9gH9pMLdwIW0vrS6ZWiF8LvYqUuNspbWEA1as9TSNevPgf7ksWxpmhISsBiox0EkYzlbPAsbf0BTep91I8quRuuTfeGZorrCdwzBvBOR5mqQMByXaj_Zjh_SXPKR6azHG5dckqYPE4ZmBgoS4wJE5JmTs_6fSYqS8s05eBJ3FA"/>
-<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
-<span class="material-symbols-outlined text-white text-xl">open_in_full</span>
+</div>
+<div class="absolute top-44 left-[920px] w-72 bg-term-surface border border-term-green/50 node-glow z-10 flex flex-col">
+<div class="absolute -top-1 -left-1 w-2 h-2 bg-[#ffcc00] led-busy"></div> 
+<div class="flex items-center justify-between p-2 border-b border-term-border bg-term-bg">
+<div class="flex items-center gap-2">
+<span class="text-term-alert font-bold text-xs uppercase">[POST]</span>
+<span class="text-xs text-term-green crt-text">/api/v1/analytics</span>
+</div>
+<span class="text-[10px] text-term-green-dim">ID:0x2B</span>
+</div>
+<div class="p-2 font-mono text-xs space-y-2">
+<div class="text-[10px] text-term-green-dim border-b border-term-border pb-1">Body_Params</div>
+<div class="grid grid-cols-[80px_1fr] gap-2 items-center">
+<label class="text-term-green-dim text-[10px]">type</label>
+<input class="bg-term-bg border border-term-border text-term-green text-xs px-1 py-0.5 w-full focus:border-term-green focus:ring-0" disabled="" type="text" value="user_signup"/>
+</div>
+<div class="grid grid-cols-[80px_1fr] gap-2 items-center">
+<label class="text-term-green-dim text-[10px]">uid</label>
+<div class="bg-term-green/10 border border-term-green text-term-green text-xs px-1 py-0.5 w-full flex justify-between items-center">
+<span>$mapped_val</span>
+<span class="text-[10px]">&lt;&lt;</span>
 </div>
 </div>
-<div class="flex flex-col">
-<h3 class="text-amber-50 text-sm font-bold leading-tight">Golden Hour Mix</h3>
-<p class="text-xs text-primary/80 mt-1 font-medium">Warm Vibes</p>
+<div class="mt-2 pt-2 border-t border-term-border flex justify-between text-[10px]">
+<span class="text-term-green-dim animate-pulse">AWAITING_SIGNAL...</span>
 </div>
 </div>
-<div class="flex-1 w-full flex items-center justify-center gap-4 md:gap-8 overflow-x-auto pb-2 md:pb-0 px-4 scrollbar-hide">
-<div class="flex flex-col items-center gap-2 min-w-[80px] group">
-<div class="flex items-center gap-2 mb-1 opacity-60 group-hover:opacity-100 transition-opacity">
-<span class="material-symbols-outlined text-lg text-amber-300">water_drop</span>
-<span class="text-[10px] uppercase tracking-wider font-bold text-amber-100">Rain</span>
 </div>
-<input class="w-32 h-1 bg-amber-900/30 rounded-lg appearance-none cursor-pointer accent-amber-400 hover:bg-amber-900/50 transition-colors" max="100" min="0" type="range" value="75"/>
+<div class="absolute bottom-6 right-6 w-48 h-32 bg-term-surface border border-term-green/50 z-50">
+<div class="w-full h-full relative opacity-50 bg-terminal-grid bg-[length:10px_10px]">
+<div class="absolute top-10 left-8 w-8 h-6 bg-term-green"></div>
+<div class="absolute top-14 left-20 w-6 h-4 bg-term-green-dim"></div>
+<div class="absolute top-12 left-32 w-8 h-6 bg-term-green-dim"></div>
+<div class="absolute top-8 left-4 w-40 h-20 border border-white/50 bg-white/5"></div>
 </div>
-<div class="flex flex-col items-center gap-2 min-w-[80px] group">
-<div class="flex items-center gap-2 mb-1 opacity-60 group-hover:opacity-100 transition-opacity">
-<span class="material-symbols-outlined text-lg text-orange-300">storefront</span>
-<span class="text-[10px] uppercase tracking-wider font-bold text-orange-100">Cafe</span>
+<div class="absolute -top-5 right-0 text-[10px] text-term-green uppercase tracking-wider">NAV_MAP_V2</div>
 </div>
-<input class="w-32 h-1 bg-amber-900/30 rounded-lg appearance-none cursor-pointer accent-orange-400 hover:bg-amber-900/50 transition-colors" max="100" min="0" type="range" value="30"/>
-</div>
-<div class="flex flex-col items-center gap-2 min-w-[80px] group">
-<div class="flex items-center gap-2 mb-1 opacity-60 group-hover:opacity-100 transition-opacity">
-<span class="material-symbols-outlined text-lg text-red-300">local_fire_department</span>
-<span class="text-[10px] uppercase tracking-wider font-bold text-red-100">Fire</span>
-</div>
-<input class="w-32 h-1 bg-amber-900/30 rounded-lg appearance-none cursor-pointer accent-red-400 hover:bg-amber-900/50 transition-colors" max="100" min="0" type="range" value="45"/>
-</div>
-<div class="flex flex-col items-center gap-2 min-w-[80px] group">
-<div class="flex items-center gap-2 mb-1 opacity-60 group-hover:opacity-100 transition-opacity">
-<span class="material-symbols-outlined text-lg text-yellow-200">album</span>
-<span class="text-[10px] uppercase tracking-wider font-bold text-yellow-100">Vinyl</span>
-</div>
-<input class="w-32 h-1 bg-amber-900/30 rounded-lg appearance-none cursor-pointer accent-yellow-300 hover:bg-amber-900/50 transition-colors" max="100" min="0" type="range" value="45"/>
-</div>
-<div class="flex flex-col items-center gap-2 min-w-[80px] group">
-<div class="flex items-center gap-2 mb-1 opacity-60 group-hover:opacity-100 transition-opacity">
-<span class="material-symbols-outlined text-lg text-lime-300">forest</span>
-<span class="text-[10px] uppercase tracking-wider font-bold text-lime-100">Nature</span>
-</div>
-<input class="w-32 h-1 bg-amber-900/30 rounded-lg appearance-none cursor-pointer accent-lime-400 hover:bg-amber-900/50 transition-colors" max="100" min="0" type="range" value="10"/>
+</main>
+<aside class="w-72 bg-term-bg border-l border-term-border flex flex-col z-40 shrink-0">
+<div class="p-3 border-b border-term-border bg-term-surface">
+<div class="relative">
+<span class="absolute left-2 top-2 text-term-green text-xs">&gt;</span>
+<input class="w-full bg-black border border-term-border text-term-green text-sm pl-6 py-1 focus:ring-0 focus:border-term-green font-mono uppercase placeholder-term-green-dim" placeholder="SEARCH_MODULES..." type="text"/>
 </div>
 </div>
-<div class="flex items-center gap-4 w-64 justify-end shrink-0 border-l border-amber-500/10 pl-6 h-12">
-<button class="text-amber-200/50 hover:text-amber-100 transition-colors">
-<span class="material-symbols-outlined">tune</span>
-</button>
-<div class="flex items-center gap-2 group">
-<span class="material-symbols-outlined text-amber-200/50 group-hover:text-amber-100 text-xl">volume_up</span>
-<input class="w-20 h-1 bg-amber-900/30 rounded-lg appearance-none cursor-pointer accent-amber-100" max="100" min="0" type="range" value="80"/>
+<div class="flex-1 overflow-y-auto p-2 font-mono text-xs">
+<div class="text-term-green-dim uppercase text-[10px] mb-2 mt-2 px-2 border-b border-term-border w-20">:: NET_IO</div>
+<div class="group flex items-center justify-between p-2 hover:bg-term-green hover:text-black cursor-pointer mb-1 transition-colors">
+<span class="font-bold">[HTTP_REQ]</span>
+<span class="text-[10px] opacity-70">v1.0</span>
 </div>
-<button class="text-amber-200/50 hover:text-amber-100 transition-colors ml-2">
-<span class="material-symbols-outlined">fullscreen</span>
-</button>
+<div class="group flex items-center justify-between p-2 hover:bg-term-green hover:text-black cursor-pointer mb-1 transition-colors">
+<span class="font-bold">[WEBHOOK]</span>
+<span class="text-[10px] opacity-70">v2.1</span>
 </div>
+<div class="text-term-green-dim uppercase text-[10px] mb-2 mt-4 px-2 border-b border-term-border w-20">:: DATA_OPS</div>
+<div class="group flex items-center justify-between p-2 hover:bg-term-green hover:text-black cursor-pointer mb-1 transition-colors">
+<span class="font-bold">[GRAPH_QL]</span>
+<span class="text-[10px] opacity-70">beta</span>
+</div>
+<div class="group flex items-center justify-between p-2 hover:bg-term-green hover:text-black cursor-pointer mb-1 transition-colors">
+<span class="font-bold">[JSON_PRS]</span>
+<span class="text-[10px] opacity-70">std</span>
+</div>
+<div class="text-term-green-dim uppercase text-[10px] mb-2 mt-4 px-2 border-b border-term-border w-20">:: LOGIC</div>
+<div class="group flex items-center justify-between p-2 hover:bg-term-green hover:text-black cursor-pointer mb-1 transition-colors">
+<span class="font-bold">[BRANCH_IF]</span>
+<span class="text-[10px] opacity-70">core</span>
+</div>
+<div class="group flex items-center justify-between p-2 hover:bg-term-green hover:text-black cursor-pointer mb-1 transition-colors">
+<span class="font-bold">[TRIGGER]</span>
+<span class="text-[10px] opacity-70">core</span>
+</div>
+<div class="mt-8 border border-term-border p-2 text-[10px] text-term-green-dim">
+<p>MEM: 64MB OK</p>
+<p>CPU: 12% IDLE</p>
+<p>NET: CONNECTED</p>
+<p class="mt-2 text-term-green cursor-blink">_</p>
+</div>
+</div>
+</aside>
 </div>
 
 </body></html>
